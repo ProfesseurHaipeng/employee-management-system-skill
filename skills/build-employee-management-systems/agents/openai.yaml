@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Employee Management Systems"
+  short_description: "Build secure, extensible employee management platforms"
+  default_prompt: "Use $build-employee-management-systems to design and implement a secure employee management system with lifecycle, organization, permissions, attendance, scheduling, approvals, notifications, reporting, admin, audit, and optional AI."

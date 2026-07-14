@@ -1,0 +1,25 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  skill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile scripts and tests
+        run: python -m py_compile skills/build-employee-management-systems/scripts/*.py tests/*.py
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Generate and validate representative pack
+        run: |
+          python skills/build-employee-management-systems/scripts/generate_foundation_pack.py /tmp/ems-pack --tenant-mode multi --timezone Asia/Shanghai --ai-provider openai
+          python skills/build-employee-management-systems/scripts/validate_foundation_pack.py /tmp/ems-pack --strict
